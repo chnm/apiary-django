@@ -5,6 +5,7 @@ namespace: apiary
 
 resources:
 - app-deploy.yaml
+- https-redirect.yaml
 - sqlite.yaml
 - mcp-route.yaml
 - netpol.yaml
