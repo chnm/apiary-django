@@ -1,0 +1,27 @@
+---
+version: 2
+updates:
+  # pyproject.toml and uv.lock together: the image installs from the lock.
+  - package-ecosystem: "uv"
+    directory: "/"
+    groups:
+      all-django-dependencies:
+        patterns:
+          - "*"
+    schedule:
+      interval: "weekly"
+    target-branch: "main"
+    reviewers:
+      - "chnm/systems"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    reviewers:
+      - "chnm/systems"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    reviewers:
+      - "chnm/systems"
