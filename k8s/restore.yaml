@@ -55,6 +55,12 @@ spec:
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
+      # The namespace is on the public node pool, and its admission policy
+      # rejects a pod without this selector. Argo adds both fields to the Jobs
+      # it syncs; this one is applied by hand.
+      nodeSelector: { rrchnm.org/pool: public }
+      tolerations:
+        - { key: rrchnm.org/pool, operator: Equal, value: public, effect: NoSchedule }
       securityContext:
         seccompProfile: { type: RuntimeDefault }
       initContainers:
